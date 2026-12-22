@@ -66,6 +66,23 @@ In the RHOAI dashboard:
    vLLM build. The GPU profile requests one NVIDIA GPU (A10G or similar
    with 20+ GB VRAM).
 
+   **RHOAI 3.5 (`ai-dev04`)**
+
+   | Resource | Configuration |
+   |---|---|
+   | Name | `kvcache-research` |
+   | Image | Jupyter · PyTorch · CUDA · Python 3.12 |
+   | Image version | **3.4** (PyTorch 2.10, CUDA 12.9) |
+   | Hardware profile | `nvidia-g6e-single-gpu` |
+   | GPU | 1 × NVIDIA L40S |
+   | CPU | 4 requested, 8 limit |
+   | Memory | 16 GiB |
+   | Persistent storage | 100 GiB |
+
+   Select image version 3.4 to match the PyTorch version used by the experiments. Image version 3.5 provides PyTorch 2.11.
+
+   This image does not include a pre-installed vLLM runtime.
+
 3. **Wait for the workbench pod to start.** This may take a few minutes
    on first launch as the image is pulled.
 
@@ -135,7 +152,13 @@ On notebook:
 On Jupyter's Lab's terminal:
 
 ```bash
-MAX_JOBS=1 pip install flash_attn==2.8.3 --no-build-isolation --no-deps
+python -m pip install --only-binary=:all: --no-deps flash-attn==2.8.3
+```
+
+If no compatible wheel is available, try building from source:
+
+```bash
+MAX_JOBS=1 pip install --no-build-isolation --no-deps flash_attn==2.8.3
 ```
 
 Or try this workaround:
