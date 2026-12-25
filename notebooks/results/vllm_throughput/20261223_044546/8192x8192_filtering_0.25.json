@@ -1,0 +1,7 @@
+{
+    "elapsed_time": 25917.89234322775,
+    "num_requests": 100,
+    "total_num_tokens": 1638400,
+    "requests_per_second": 0.0038583384279752063,
+    "tokens_per_second": 63.21501680394578
+}
